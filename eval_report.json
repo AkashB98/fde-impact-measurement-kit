@@ -1,0 +1,113 @@
+{
+  "checks": [
+    {
+      "detail": "K=3, M=4",
+      "name": "sustained_definition_k3_m4",
+      "passed": true
+    },
+    {
+      "detail": "0.4444",
+      "name": "effect_truth_planted",
+      "passed": true
+    },
+    {
+      "detail": "0.0",
+      "name": "null_truth_zero",
+      "passed": true
+    },
+    {
+      "detail": "est 0.4236 vs truth 0.4444",
+      "name": "event_study_recovers_effect",
+      "passed": true
+    },
+    {
+      "detail": "-0.0208",
+      "name": "event_study_near_zero_on_null",
+      "passed": true
+    },
+    {
+      "detail": "naive 0.5486 vs truth 0.4444",
+      "name": "naive_overstates_effect",
+      "passed": true
+    },
+    {
+      "detail": "0.1042",
+      "name": "naive_false_positive_on_null",
+      "passed": true
+    },
+    {
+      "detail": "pooled 0.31 vs truth 0.4444",
+      "name": "pooled_biased_under_staggering",
+      "passed": true
+    },
+    {
+      "detail": "CONTINUE",
+      "name": "gate_continue_on_effect",
+      "passed": true
+    },
+    {
+      "detail": "STOP",
+      "name": "gate_stop_on_null",
+      "passed": true
+    },
+    {
+      "detail": "second run identical",
+      "name": "deterministic_report",
+      "passed": true
+    }
+  ],
+  "passed": 11,
+  "scenarios": {
+    "effect": {
+      "accounts": 48,
+      "event_study_ci95": [
+        0.2677,
+        0.5962
+      ],
+      "event_study_did": 0.4236,
+      "event_study_per_cohort": {
+        "12": 0.6875,
+        "17": 0.2917,
+        "7": 0.2917
+      },
+      "gate": {
+        "floor": 0.1,
+        "reasons": [
+          "CI [0.2677, 0.5962] excludes 0",
+          "lift 0.4236 clears floor 0.10"
+        ],
+        "verdict": "CONTINUE"
+      },
+      "naive_pre_post": 0.5486,
+      "planted_truth": 0.4444,
+      "pooled_did": 0.31,
+      "scenario": "effect"
+    },
+    "null": {
+      "accounts": 48,
+      "event_study_ci95": [
+        -0.1814,
+        0.1474
+      ],
+      "event_study_did": -0.0208,
+      "event_study_per_cohort": {
+        "12": 0.1667,
+        "17": -0.1875,
+        "7": -0.0417
+      },
+      "gate": {
+        "floor": 0.1,
+        "reasons": [
+          "CI [-0.1814, 0.1474] includes 0",
+          "lift -0.0208 below floor 0.10"
+        ],
+        "verdict": "STOP"
+      },
+      "naive_pre_post": 0.1042,
+      "planted_truth": 0.0,
+      "pooled_did": 0.0298,
+      "scenario": "null"
+    }
+  },
+  "total": 11
+}
